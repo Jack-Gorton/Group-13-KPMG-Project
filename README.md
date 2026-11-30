@@ -1,9 +1,11 @@
-# Group-13-KPMG-Project
+## Group-13-KPMG-Project
 
 # Wasatch Outfitters Collective Consulting Project
 
 # Consulting Track
 Track G: Marketing
+
+Our KPMG marketing project evaluates how WOC can connect campaign, customer, and sales data in one Marketing Information System. We use dashboards, CRM tools, and responsible AI to measure campaign results, improve CAC and ROI tracking, and support smarter marketing budget decisions.
 
 # Team Members
 - Jack Gorton
