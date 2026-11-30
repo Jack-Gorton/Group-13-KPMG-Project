@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WOC Channel Performance Dashboard</title>
+  <style>
+    :root { --forest:#164638; --cream:#f7f3ea; --ink:#1e2d29; --sage:#dce8df; --orange:#d8783b; --muted:#61716b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; background:var(--cream); color:var(--ink); }
+    header { background:var(--forest); color:white; padding:28px max(24px, calc((100vw - 980px)/2)); }
+    header p { margin:7px 0 0; color:#dce8df; }
+    main { max-width:980px; margin:0 auto; padding:34px 24px 48px; }
+    h1 { margin:0; font-size:32px; } h2 { margin:0 0 12px; font-size:24px; }
+    .intro { max-width:700px; font-size:18px; line-height:1.45; }
+    .channels { display:flex; flex-wrap:wrap; gap:10px; margin:28px 0; }
+    button { border:2px solid var(--forest); border-radius:8px; background:white; color:var(--forest); padding:13px 16px; font-size:16px; font-weight:700; cursor:pointer; }
+    button:hover, button:focus, button[aria-pressed="true"] { background:var(--forest); color:white; outline-offset:3px; }
+    .selection { border-left:6px solid var(--orange); padding:16px 20px; background:white; margin:18px 0 26px; }
+    .selection p { margin:6px 0 0; color:var(--muted); }
+    .metrics { display:grid; grid-template-columns:repeat(3, minmax(160px, 1fr)); gap:16px; }
+    .metric { background:white; border:1px solid #b9c9bf; border-radius:8px; padding:18px; min-height:118px; }
+    .metric-label { color:var(--muted); font-size:14px; font-weight:700; margin-bottom:12px; }
+    .metric-value { font-size:29px; font-weight:700; color:var(--forest); }
+    .status { margin-top:24px; background:var(--sage); padding:18px 20px; border-radius:8px; line-height:1.45; }
+    .note { color:var(--muted); font-size:14px; line-height:1.45; margin-top:28px; }
+    @media (max-width:640px) { h1 { font-size:28px; } .metrics { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WOC Channel Performance Dashboard</h1>
+    <p>Prototype for consistent channel-level marketing decisions</p>
+  </header>
+  <main>
+    <p class="intro">Select a marketing channel to view the performance metrics WOC leaders can use when reviewing budget allocation.</p>
+    <div class="channels" role="group" aria-label="Select a marketing channel">
+      <button type="button" data-channel="email" aria-pressed="true">Email Newsletter</button>
+      <button type="button" data-channel="instagram" aria-pressed="false">Instagram Ads</button>
+      <button type="button" data-channel="google" aria-pressed="false">Google Search</button>
+      <button type="button" data-channel="radio" aria-pressed="false">Local Radio</button>
+    </div>
+    <section class="selection" aria-live="polite">
+      <h2 id="channel-name">Email Newsletter</h2>
+      <p id="channel-summary">Email generates the strongest return in the available WOC channel data.</p>
+    </section>
+    <section class="metrics" aria-label="Channel performance metrics">
+      <article class="metric"><div class="metric-label">Average CAC</div><div class="metric-value" id="cac">$3.22</div></article>
+      <article class="metric"><div class="metric-label">ROAS</div><div class="metric-value" id="roas">27.01</div></article>
+      <article class="metric"><div class="metric-label">Revenue generated</div><div class="metric-value" id="revenue">$4.67M</div></article>
+      <article class="metric"><div class="metric-label">Ad spend</div><div class="metric-value" id="spend">$172.9K</div></article>
+      <article class="metric"><div class="metric-label">Unprofitable ads</div><div class="metric-value" id="unprofitable">0</div></article>
+      <article class="metric"><div class="metric-label">Decision signal</div><div class="metric-value" id="signal">Maintain</div></article>
+    </section>
+    <section class="status"><strong>Budget review:</strong> <span id="recommendation">Maintain Email Newsletter performance and use it as a benchmark when reviewing other channels.</span></section>
+    <p class="note">Prototype data uses the verified channel metrics already presented in the team’s WOC analysis. Before deployment, WOC would need a documented attribution rule and verified new-customer data.</p>
+  </main>
+  <script>
+    const channels = {
+      email: { name:"Email Newsletter", cac:"$3.22", roas:"27.01", revenue:"$4.67M", spend:"$172.9K", unprofitable:"0", signal:"Maintain", summary:"Email generates the strongest return in the available WOC channel data.", recommendation:"Maintain Email Newsletter performance and use it as a benchmark when reviewing other channels." },
+      instagram: { name:"Instagram Ads", cac:"$14.22", roas:"6.10", revenue:"$871.9K", spend:"$142.9K", unprofitable:"0", signal:"Test growth", summary:"Instagram is the stronger paid-advertising option in the available WOC data.", recommendation:"Test additional Instagram investment while continuing to monitor CAC, ROAS, and verified new-customer results." },
+      google: { name:"Google Search", cac:"$56.98", roas:"1.91", revenue:"Review", spend:"Review", unprofitable:"47", signal:"Review", summary:"Google Search has a comparatively high CAC and a large number of unprofitable ads.", recommendation:"Review keyword strategy and unprofitable campaigns before increasing Google Search spend." },
+      radio: { name:"Local Radio", cac:"$56.32", roas:"1.89", revenue:"Review", spend:"Review", unprofitable:"51", signal:"Review", summary:"Local Radio has a comparatively high CAC and weak return in the available WOC data.", recommendation:"Pause or rebuild unprofitable Local Radio activity before considering additional spend." }
+    };
+    const ids = ["cac", "roas", "revenue", "spend", "unprofitable", "signal"];
+    function selectChannel(key) {
+      const channel = channels[key];
+      document.getElementById("channel-name").textContent = channel.name;
+      document.getElementById("channel-summary").textContent = channel.summary;
+      document.getElementById("recommendation").textContent = channel.recommendation;
+      ids.forEach(id => document.getElementById(id).textContent = channel[id]);
+      document.querySelectorAll("[data-channel]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.channel === key)));
+    }
+    document.querySelectorAll("[data-channel]").forEach(button => button.addEventListener("click", () => selectChannel(button.dataset.channel)));
+  </script>
+</body>
+</html>
