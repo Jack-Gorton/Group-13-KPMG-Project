@@ -1,0 +1,54 @@
+ChatGPT Conversation
+Prompt 1: Build the initial prototype
+
+Create a simple, interactive browser prototype for Wasatch Outfitters Collective’s Channel Performance Dashboard.
+
+Build it as one standalone `index.html` file using only HTML, CSS, and JavaScript. Do not use external libraries.
+
+The webpage needs four selectable channels:
+- Email Newsletter
+- Instagram Ads
+- Google Search
+- Local Radio
+
+When a user clicks a channel, update the dashboard to show:
+- Average CAC
+- ROAS
+- Revenue generated
+- Ad spend
+- Unprofitable ads
+- A recommended action
+
+Use a professional outdoor-business style with dark green, cream, and orange colors. Make it clear that the purpose is to help WOC compare channel performance before allocating marketing budget.
+
+Use only these verified channel findings:
+- Email Newsletter: CAC $3.22, ROAS 27.01, revenue $4,670,210.56, ad spend $172,887.08, zero unprofitable ads.
+- Instagram Ads: CAC $14.22, ROAS 6.10, revenue $871,929.73, zero unprofitable ads.
+- Google Search: CAC $56.98, ROAS 1.91, 47 unprofitable ads.
+- Local Radio: CAC $56.32, ROAS 1.89, 51 unprofitable ads.
+
+Do not invent missing revenue or ad-spend values for Google Search or Local Radio. Display “Review” where verified values are unavailable.
+
+## Iteration 1
+
+Review the prototype for readability and make sure clicking each channel changes the displayed metrics and budget recommendation.
+
+Add these budget recommendations:
+- Email Newsletter: Maintain performance and use it as a benchmark.
+- Instagram Ads: Test additional investment while monitoring CAC and ROAS.
+- Google Search: Review keyword strategy and unprofitable campaigns before increasing spend.
+- Local Radio: Pause or rebuild unprofitable activity before increasing spend.
+
+## Prompt 2: Add data-governance context
+
+Update the prototype with a note explaining that WOC needs a consistent attribution rule and verified new-customer data before relying on CAC for budget decisions.
+
+Do not change the existing channel metrics or invent new data.
+
+## Prompt 3: Create supporting documentation
+
+Create a short README file for the prototype. Explain:
+- What the dashboard does
+- How to open the prototype
+- That it demonstrates the WOC channel-performance concept
+- That production use would require verified new-customer data and a documented attribution rule
